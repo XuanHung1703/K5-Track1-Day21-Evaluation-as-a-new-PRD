@@ -9,3 +9,5 @@
 | Quyết định | Chưa hoàn tất | Cần hoàn tất chấm Judge, kiểm model và xác nhận độc lập |
 
 Không có bằng chứng học viên hoặc bạn học đã chấm tay hay soát chéo các ca.
+
+Codex đã đánh giá bổ sung 48 reply theo rubric làm rõ sau quan sát Judge. Các cột `codex_*` mang nhãn nguồn AI, không thay thế kết quả Judge hoặc nhãn tay độc lập.

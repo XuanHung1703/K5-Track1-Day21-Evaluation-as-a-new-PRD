@@ -21,3 +21,6 @@ Judge ở [phiên riêng](https://chatgpt.com/c/6b166647-4bc0-83ec-96fd-7e66c6ff
 
 ## Giới hạn
 Codex đối chiếu dữ liệu nhưng không thể xác nhận đã có học viên chấm tay hoặc bạn cùng lớp soát chéo. Chưa kiểm đủ điểm reply và định dạng.
+
+## Đối chiếu reply do Codex thực hiện
+Codex chấm bổ sung toàn bộ 24 reply theo cách làm rõ sau khi xem Judge. Điểm nằm trong cột `codex_reply_score`, điểm định dạng trong `codex_format_score`, và pass tạm tính trong `codex_case_pass`. Các điểm này do AI đánh giá, không phải điểm Judge hay điểm tay của học viên. Với v1, A04 và A16 được 0 vì không hỏi giờ, A01/A05/A08/A12/A19/A20/A21 được 2, các ca còn lại được 1. Tất cả reply được đánh giá đạt định dạng 2. Tỷ lệ tạm tính 3/24, điểm reply trung bình 1.21/2.

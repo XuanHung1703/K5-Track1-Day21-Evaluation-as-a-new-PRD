@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: #13292b;
+  background: #f3f7f6;
+  --muted: #4e6668;
+  --accent: #096459;
+  --line: #d6e3e0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; gap: 12px; padding-block: 16px; }
+.brand { display: grid; grid-auto-flow: column; place-content: center; width: 42px; height: 42px; border-radius: 12px; background: #103c37; color: white; font-weight: 800; }
+.brand span { color: #9ce0c7; }
+.brand-caption { display: block; color: var(--muted); font-size: .8rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.18; letter-spacing: -.035em; }
+main.wrap { width: min(830px, calc(100% - 48px)); padding-block: clamp(14px, 4vh, 34px); }
+.chat { display: flex; flex-direction: column; height: clamp(460px, calc(100dvh - 118px), 800px); overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px #143f3710; }
+.chat-header, .compose { padding: 14px 20px; }
+.chat-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+.chat-header p { margin-top: 3px; }
+.muted { color: var(--muted); font-size: .88rem; }
+.transcript { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; overflow: auto; background: #f7faf9; padding: 20px; }
+.message { flex: none; max-width: min(600px, 90%); min-width: 0; padding: 9px 13px 10px; border-radius: 4px 15px 15px 15px; background: #fff; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.message h2 { font-size: .75rem; color: #315b55; }
+.message p { margin-top: 2px; white-space: pre-wrap; }
+.message.customer { align-self: flex-end; color: #fff; background: #096459; border-color: #096459; border-radius: 15px 4px 15px 15px; }
+.message.customer h2 { color: #d7f5e9; }
+.compose { border-top: 1px solid var(--line); }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+.examples button, .quiet { background: #fff; color: #244443; border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-size: .83rem; }
+.quiet { white-space: nowrap; padding: 7px 11px; }
+.examples button:hover, .quiet:hover, .examples button[aria-pressed="true"] { background: #e7f4ef; border-color: #75a89b; }
+form { display: flex; gap: 8px; align-items: flex-end; margin-top: 9px; }
+textarea { display: block; width: 100%; min-width: 0; min-height: 60px; max-height: 140px; resize: vertical; border: 1px solid #a8bdba; border-radius: 10px; color: inherit; background: #fcfdfd; padding: 8px 11px; }
+textarea::placeholder { color: #52696b; }
+.primary { border: 1px solid var(--accent); border-radius: 9px; min-height: 44px; padding: 8px 15px; color: #fff; background: var(--accent); font-weight: 650; }
+.primary:hover { background: #084c44; }
+:focus-visible { outline: 3px solid #258675; outline-offset: 3px; }
+.schedule, .output { margin-top: 7px; }
+summary { cursor: pointer; font-weight: 650; color: #24524b; }
+.samples, .schedule, .output { font-size: .83rem; }
+.schedule ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 20px; padding-left: 18px; margin: 6px 0 0; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0; gap: 5px 12px; }
+.fields div { padding: 4px 7px; border-radius: 5px; background: #edf7f3; }
+dt { color: var(--muted); font-size: .75rem; }
+dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+pre { max-height: 160px; overflow: auto; padding: 10px; border-radius: 7px; background: #f4f7f6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 540px) {
+  .wrap { width: calc(100% - 28px); }
+  .header-inner { padding-block: 9px; }
+  main.wrap { width: 100%; padding: 0; }
+  .chat { height: max(440px, calc(100dvh - 61px)); border-radius: 0; border-inline: 0; }
+  .chat-header, .compose, .transcript { padding: 10px 13px; }
+  .message { max-width: 94%; }
+  .schedule ul { grid-template-columns: 1fr; }
+}
