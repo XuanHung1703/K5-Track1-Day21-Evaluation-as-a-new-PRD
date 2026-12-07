@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: Chưa xác nhận
-- Mã học viên: Chưa xác nhận
+- Họ và tên: Nguyễn Xuân Hùng
+- Mã học viên: 2A202603599
 - Bài đã chọn: A — trợ lý đặt vé
 - Công cụ và model dùng cho Chat App v1 và v2: ChatGPT trên Edge, giao diện hiển thị Medium ở cả hai phiên. Mã model chưa xác minh.
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: 3/24 ca khớp cả 8 trường, điểm reply chưa hoàn tất.
-- Kết quả v2: 24/24 ca khớp cả 8 trường, điểm reply chưa hoàn tất.
-- Quyết định Ship / Iterate / Revert: Chưa đủ bằng chứng để quyết định, cần hoàn tất chấm reply và kiểm Judge độc lập.
+- Kết quả v1: 3/24 ca khớp cả 8 trường. AI đánh giá tổng thể 3/24 ca đạt, điểm reply trung bình 1,21/2.
+- Kết quả v2: 24/24 ca khớp cả 8 trường. AI đánh giá tổng thể 24/24 ca đạt, điểm reply trung bình 2/2.
+- Quyết định Ship / Iterate / Revert: Theo điểm tham khảo của AI, v2 đạt ngưỡng Ship trên bộ 24 ca. Kết luận chính thức chờ chấm đủ bằng Judge và đối chiếu với điểm tay của học viên.
