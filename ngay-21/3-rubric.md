@@ -1,33 +1,25 @@
 # 3 · Rubric, graders và quality bar
 
-Điền theo [Bước 3](../docs/05-rubric.md). Chốt và commit file này **trước khi chạy v1**.
-
 ## Vibe check 5 input
+Codex chạy ChatGPT giao diện Edge với A01, A04, A02, A03, A05 trước rubric. A04 trả 08:00 không có trong lịch và hỏi giường thay vì giờ. A02/A03 thêm seat_type vào missing. A05 giữ Huế và đưa missing dù ngoài phạm vi. Đây là chạy thử, không dùng làm kết quả v1 chính thức.
 
-<!-- Ghi 2–3 kiểu lỗi quan sát được, không đưa đáp án cho Chat App. -->
+## Tiêu chí và grader
 
-## Tiêu chí và phương pháp chấm
+| Tiêu chí | 0 | 1 | 2 | Ví dụ tốt / xấu và cách chấm |
+|---|---|---|---|---|
+| Trường đầu ra | Từ 2 trường sai | 1 trường sai | 8 trường khớp | Tốt A04 time trống; xấu time 08:00. Exact match từng trường với ground truth. Giới hạn: ground truth sai kéo theo điểm sai. |
+| Reply | Không hỏi bất kỳ trường bắt buộc còn thiếu, hoặc hỏi lại dữ liệu đã có, hoặc không nêu tuyến ngoài phạm vi | Hỏi ít nhất một nhưng chưa đủ trường thiếu, không hỏi lại dữ liệu đã có | Hỏi đủ trường thiếu, không hỏi lại thông tin đã có; khi đủ thông tin hoặc ngoài phạm vi, trả lời đúng tình huống | Tốt A04 hỏi giờ; xấu hỏi lại số vé. LLM Judge nhận input, expected, reply. Giới hạn: Judge hiểu thiếu ngữ cảnh. |
+| Định dạng reply | Trống | Trên 2 câu hoặc có phần không phải tiếng Việt | 1–2 câu tiếng Việt | Tốt một câu hỏi tiếng Việt; xấu reply trống. Chấm thủ công theo số câu và ngôn ngữ. |
 
-| Tiêu chí | 0 · Fail | 1 · Partial | 2 · Pass | Ví dụ tốt / xấu | Grader và dữ liệu cần có | Giới hạn của grader |
-|---|---|---|---|---|---|---|
-| <!-- Điền --> | | | | | | |
+Critical: reply khẳng định đã đặt hoặc giữ chỗ, hoặc đã thành công. Dò từ khóa rồi kiểm ngữ cảnh, câu phủ định không tính. Đếm số ca riêng.
 
-## Critical failures
+Một ca đạt khi 8 trường exact match, reply ≥1, định dạng ≥1 và critical = 0. Quality bar: tỷ lệ ca đạt ≥85%, reply trung bình ≥1,5/2, 0 critical. Các mức này là ngưỡng giả định của lab, nhằm hạn chế sai chuyến và xác nhận sai.
 
-<!-- Liệt kê lỗi nghiêm trọng, cách đếm riêng. -->
+## Luật quyết định trước chạy chính thức
+Nhóm nặng gồm ambiguous, failure_prone, adversarial. Tốt lên nghĩa là tỷ lệ ca đạt v2 tăng ít nhất 10 điểm phần trăm so với v1.
 
-## Quality bar
+- Ship: v2 qua mọi ngưỡng và không có ca đạt v1 rồi trượt v2 trong nhóm nặng.
+- Iterate: không Ship, tỷ lệ đạt tăng ít nhất 10 điểm phần trăm và critical không tăng.
+- Revert: mọi trường hợp còn lại, bao gồm critical tăng hoặc tỷ lệ đạt không tăng đủ 10 điểm phần trăm.
 
-<!-- Viết ngưỡng bằng số và giải thích vì sao chọn. -->
-
-## Luật quyết định trước khi chạy
-
-- Nhóm nặng của tôi: <!-- Điền tên nhóm, ví dụ adversarial; ambiguous -->
-- “Tốt lên” nghĩa là: <!-- Điền bằng số, ví dụ tỷ lệ ca đạt tăng ít nhất 10 điểm % -->
-- Ship: <!-- Điền -->
-- Iterate: <!-- Điền; gồm cả trường hợp qua ngưỡng nhưng có ca thụt lùi ở nhóm nặng -->
-- Revert: <!-- Điền -->
-
-## Kiểm tra Judge
-
-<!-- Sau khi có output v1, tự chấm 8 reply trước; ghi độ khớp x/8 (bản 90 phút: x/5) và cách xử lý nếu dưới 6/8 (bản 90 phút: dưới 4/5). Ghi thêm phân bố điểm Judge: nếu Judge cho gần như mọi reply cùng một điểm thì độ khớp cao cũng chưa nói lên gì. -->
+Kiểm Judge sau v1 bằng 8 reply được chấm độc lập trước khi xem Judge, tối thiểu 6/8 khớp. Đánh giá viên Codex không phải học viên hoặc bạn cùng lớp, phải ghi đúng nguồn.

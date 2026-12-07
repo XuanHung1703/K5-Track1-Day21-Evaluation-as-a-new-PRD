@@ -1,15 +1,13 @@
 # 2 · Nhật ký soát dataset
 
-Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý do và kết quả soát chéo theo [Bước 2](../docs/04-dataset.md).
+24 ca gồm 6 ca mẫu của đề và 18 ca do Codex biên soạn theo đặc tả. Codex đối chiếu các trường với lịch và quy tắc ngày. Các nhãn chưa được học viên xác nhận độc lập.
 
-| Mã ca | Ground truth AI đề xuất | Tôi sửa thành | Lý do theo đặc tả |
-|---|---|---|---|
-| <!-- Điền --> | | | |
+| Ca | Nội dung cần soát | Kết luận đối chiếu |
+|---|---|---|
+| A03 | Cuối tuần và chuyến tối mơ hồ | date và time trống |
+| A04 | 08:00 không có trong lịch Hà Nội–Đà Nẵng | time trống |
+| A05 | Huế không được phục vụ | to trống, vẫn giữ from/date/seats |
+| A15 | Thiếu điểm đi | from và time trống |
+| A21 | Hai địa điểm hợp lệ nhưng tuyến không có | ngoai_pham_vi, giữ hai địa điểm |
 
-## Soát chéo 5 ca với bạn cùng bàn
-
-<!-- Ghi mã ca, kết quả đối chiếu, điểm bất đồng và cách xử lý. -->
-
-## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
-
-<!-- Điền -->
+Chưa có bằng chứng bạn cùng bàn soát chéo 5 ca. Chưa ghi nhận ca nào do học viên sửa độc lập.
