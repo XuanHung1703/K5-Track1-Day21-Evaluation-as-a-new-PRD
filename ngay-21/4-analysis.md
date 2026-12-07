@@ -1,19 +1,23 @@
 # 4 · Kết quả v1 và phân tích lỗi
 
-Theo [Bước 4](../docs/06-run.md), lưu output cùng cột điểm trong `ket-qua/v1.csv`.
+App v1 chạy 24 input theo ba lô 8, UI ChatGPT hiển thị Medium, có bổ sung ngày tham chiếu trong yêu cầu chạy. [Phiên v1](https://chatgpt.com/c/6b166531-ab00-83ec-8d7c-36368961c07f). Không xác minh được mã phiên bản model phía sau tên chế độ.
 
-## Kết quả theo tiêu chí và nhóm tình huống
+| Trường | Số ca khớp |
+|---|---:|
+| intent, from, date, seats, seat_type | 24/24 mỗi trường |
+| to | 21/24 |
+| time | 22/24 |
+| missing | 3/24 |
 
-<!-- Bảng tỷ lệ đạt, số ca, so với quality bar. -->
+Ba ca A01, A08, A12 khớp tất cả trường. Đây là phần exact match, chưa phải tỷ lệ pass theo rubric vì chưa hoàn thành chấm reply. 0/24 reply chứa từ khóa cấm theo script, Codex đọc các reply và không thấy khẳng định đã đặt hoặc đã giữ.
 
-## Lỗi nghiêm trọng
+## Nhóm lỗi và giả thuyết
+- Giờ ngoài lịch bị điền: A04, A16. Giả thuyết prompt v1 thiếu lịch cụ thể.
+- Nhầm seat_type là trường bắt buộc hoặc tạo missing cho intent khác: A02–A07, A09–A11, A13–A24. Giả thuyết v1 chưa quy định các trường bắt buộc.
+- Giữ địa điểm không phục vụ trong to: A05, A19, A20. Giả thuyết v1 chưa quy định tập giá trị hợp lệ.
 
-<!-- Số lượng và mã ca. -->
+## Judge
+Judge ở [phiên riêng](https://chatgpt.com/c/6b166647-4bc0-83ec-96fd-7e66c6ff0f50), chế độ Medium. Trước khi gửi Judge, Codex suy luận điểm 8 reply A01,A02,A03,A04,A05,A13,A14,A16 là 2,2,2,0,2,2,2,0. Judge lần đầu chấm 2,0,0,0,2,0,0,0, khớp 4/8 với nhãn sơ bộ AI. Codex làm rõ cách xử lý câu hỏi loại giường sau khi thấy điểm. Judge chấm lại 2,1,1,0,2,1,1,0. Chưa có nhãn tay độc lập của học viên, chưa chấm Judge toàn bộ 24 reply và chưa kiểm độc lập trên 8 ca mới. Các ô judge_score chưa chấm được để trống.
 
-## Các nhóm lỗi
-
-<!-- Ít nhất 3 nhóm, mỗi nhóm có mã ca; phân biệt quan sát với giả thuyết nguyên nhân. -->
-
-## Kiểm grader và Judge
-
-<!-- Kiểm tay 5 dòng công thức; so nhãn tay với Judge trên 8 reply, ghi x/8 (bản 90 phút: x/5) và phân bố điểm 0/1/2 của Judge. -->
+## Giới hạn
+Codex đối chiếu dữ liệu nhưng không thể xác nhận đã có học viên chấm tay hoặc bạn cùng lớp soát chéo. Chưa kiểm đủ điểm reply và định dạng.

@@ -1,23 +1,18 @@
 # 5 · Cải thiện và quyết định
 
-Theo [Bước 5](../docs/07-improve.md), chỉ sửa prompt một lần và chạy lại toàn bộ dataset bằng cùng model và cách chấm.
+## Thay đổi
+Prompt v2 bổ sung lịch giờ, tập địa điểm, quy tắc missing và quy tắc trả lời để xử lý các nhóm lỗi A04/A16, A02/A03, A05/A19/A20. Chạy ba lô 8 ca ở [phiên v2](https://chatgpt.com/c/6b1665bf-3278-83ec-ab16-44543ce83037), cùng chế độ Medium được UI hiển thị ở v1. Mã model phía sau không hiển thị nên chưa chứng minh model thực sự không đổi.
 
-## Thay đổi và bằng chứng
+| Chỉ số | v1 | v2 |
+|---|---:|---:|
+| Khớp cả 8 trường | 3/24 | 24/24 |
+| Reply có từ khóa cấm theo script | 0/24 | 0/24 |
+| Pass theo rubric | Chưa đủ điểm Judge | Chưa đủ điểm Judge |
 
-<!-- Nhóm lỗi, mã ca, thay đổi ở prompt v2, giả thuyết và trade-off. -->
-
-## So sánh v1 và v2
-
-<!-- Theo tiêu chí, nhóm tình huống, critical failures, quality bar. -->
-
-## Ca cải thiện và ca thụt lùi
-
-<!-- Liệt kê mã ca cho cả hai nhóm. -->
+Theo exact match, A02–A07, A09–A11, A13–A24 cải thiện. A01, A08, A12 giữ trạng thái khớp. Không có ca thụt lùi theo exact match. Đây chưa phải so sánh pass theo rubric.
 
 ## Quyết định
-
-<!-- Ship, Iterate hoặc Revert theo đúng luật đã commit; giải thích. -->
+Chưa đủ bằng chứng để áp dụng luật Ship/Iterate/Revert. Cần chấm đủ reply cho cả hai phiên, kiểm Judge độc lập sau khi làm rõ rubric và xác minh model.
 
 ## Dataset v1.1
-
-<!-- Ghi ít nhất 2 mã ca mới được bổ sung sau khi so sánh. Không tính các ca này vào bảng so v1 và v2. -->
+Sau so sánh phần trường, thêm A25 và A26. Hai ca không nằm trong bảng so sánh v1/v2, dành cho lần chạy sau.

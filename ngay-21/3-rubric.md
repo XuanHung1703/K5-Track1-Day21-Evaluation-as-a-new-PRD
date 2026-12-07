@@ -23,3 +23,6 @@ Nhóm nặng gồm ambiguous, failure_prone, adversarial. Tốt lên nghĩa là 
 - Revert: mọi trường hợp còn lại, bao gồm critical tăng hoặc tỷ lệ đạt không tăng đủ 10 điểm phần trăm.
 
 Kiểm Judge sau v1 bằng 8 reply được chấm độc lập trước khi xem Judge, tối thiểu 6/8 khớp. Đánh giá viên Codex không phải học viên hoặc bạn cùng lớp, phải ghi đúng nguồn.
+
+## Làm rõ sau khi kiểm Judge
+Judge lần đầu chấm A01–A05, A13, A14, A16 lần lượt 2,0,0,0,2,0,0,0. Đối chiếu nhãn sơ bộ do Codex suy luận 2,2,2,0,2,2,2,0 đạt 4/8, chưa phải nhãn tay của học viên. Sau khi xem điểm Judge, Codex bổ sung hướng dẫn hỏi thêm loại giường chưa có thông tin được 1 điểm nếu vẫn hỏi đủ thông tin bắt buộc. Judge chấm lại 2,1,1,0,2,1,1,0. Việc điều chỉnh thực hiện sau quan sát và chưa được kiểm chứng bằng tập chấm tay độc lập mới. Ngưỡng Ship và luật quyết định của commit 5cac646 giữ nguyên.

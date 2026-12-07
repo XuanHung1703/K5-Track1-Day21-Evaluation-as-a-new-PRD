@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Chưa xác nhận
+- Mã học viên: Chưa xác nhận
+- Bài đã chọn: A — trợ lý đặt vé
+- Công cụ và model dùng cho Chat App v1 và v2: ChatGPT trên Edge, giao diện hiển thị Medium ở cả hai phiên. Mã model chưa xác minh.
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: 3/24 ca khớp cả 8 trường, điểm reply chưa hoàn tất.
+- Kết quả v2: 24/24 ca khớp cả 8 trường, điểm reply chưa hoàn tất.
+- Quyết định Ship / Iterate / Revert: Chưa đủ bằng chứng để quyết định, cần hoàn tất chấm reply và kiểm Judge độc lập.
